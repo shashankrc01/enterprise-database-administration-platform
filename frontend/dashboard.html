@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDAP Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            EDAP Dashboard
+        </div>
+
+        <button id="logoutBtn"
+                class="nav-btn">
+            Logout
+        </button>
+
+    </nav>
+
+    <section class="hero">
+
+        <h1>
+            Enterprise Database
+            Administration Platform
+        </h1>
+
+        <p>
+            Overview of your database
+            environment.
+        </p>
+
+    </section>
+
+    <section class="features">
+
+        <div class="card">
+            <h3>Databases</h3>
+            <p id="databaseCount">
+                Loading...
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Backups</h3>
+            <p id="backupCount">
+                Loading...
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Audit Logs</h3>
+            <p id="auditCount">
+                Loading...
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Status</h3>
+            <p>
+                Operational
+            </p>
+        </div>
+
+    </section>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
