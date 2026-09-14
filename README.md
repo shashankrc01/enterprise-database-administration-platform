@@ -117,29 +117,24 @@ The goal of EDAP is to reduce manual DBA effort by automating repetitive operati
 
 ## Project Architecture
 
-User
-|
-v
-FastAPI APIs
-|
-+------------------------+
-| Authentication |
-| RBAC |
-| Database Registry |
-| Backup Service |
-| Restore Service |
-| Query Analyzer |
-| Audit Logging |
-+------------------------+
-|
-v
-Service Layer
-|
-v
-SQLAlchemy ORM
-|
-v
-PostgreSQL
+```mermaid
+flowchart TD
+    Client([Client<br/>Web · Mobile · CLI]) -->|HTTPS / REST| API
+
+    subgraph API[FastAPI API Layer]
+        Auth[Authentication]
+        RBAC[RBAC]
+        Reg[Database Registry]
+        Backup[Backup Service]
+        Restore[Restore Service]
+        QA[Query Analyzer]
+        Audit[Audit Logging]
+    end
+
+    API --> Service[Service Layer<br/>Business Logic & Orchestration]
+    Service --> ORM[SQLAlchemy ORM<br/>Models · Migrations · Sessions]
+    ORM --> DB[(PostgreSQL<br/>Primary Datastore)]
+```
 
 ---
 
